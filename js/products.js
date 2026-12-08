@@ -76,7 +76,15 @@ function sfPlaceholder(category, n, food) {
 }
 
 window.SF_PRODUCTS = [
-  sfPlaceholder("seasonal", 1), sfPlaceholder("seasonal", 2), sfPlaceholder("seasonal", 3),
+  {
+  "id": "fire-starters",
+  "category": "seasonal",
+  "name": "Fire Starters",
+  "price": null,
+  "description": "Handmade seasonal fire starters made only with cotton, wax, and festive holiday add-ons. For starting wood fires only.",
+  "image": null,
+  "imageAlt": ""
+}, sfPlaceholder("seasonal", 2), sfPlaceholder("seasonal", 3),
   {
   "id": "apple-butter",
   "name": "Apple Butter",

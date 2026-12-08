@@ -92,7 +92,15 @@ window.SF_PRODUCTS = [
   "description": "Custom 3D-printed cookie cutters and stamps made to order. From holiday shapes and personalized designs to special occasions, bring your baking ideas to life.",
   "image": null,
   "imageAlt": ""
-}, sfPlaceholder("seasonal", 3),
+}, {
+  "id": "christmas-scrunchies",
+  "category": "seasonal",
+  "name": "Christmas Scrunchies",
+  "price": null,
+  "description": "Handmade Christmas scrunchies that add a festive touch to your holiday outfits.",
+  "image": null,
+  "imageAlt": ""
+},
   {
   "id": "apple-butter",
   "name": "Apple Butter",

@@ -77,7 +77,40 @@ function sfPlaceholder(category, n, food) {
 
 window.SF_PRODUCTS = [
   sfPlaceholder("seasonal", 1), sfPlaceholder("seasonal", 2), sfPlaceholder("seasonal", 3),
-  sfPlaceholder("jams", 1, true), sfPlaceholder("jams", 2, true), sfPlaceholder("jams", 3, true),
+  {
+  "id": "apple-butter",
+  "name": "Apple Butter",
+  "description": "Smooth, slow-cooked apple spread with cozy warming spices.",
+  "category": "jams",
+  "price": null,
+  "image": null,
+  "imageAlt": "",
+  "ingredients": "To be added",
+  "allergens": "To be added"
+},
+  {
+  "id": "cranberry-pepper-jelly",
+  "name": "Cranberry Pepper Jelly",
+  "description": "A sweet and tangy cranberry jelly with a touch of pepper heat.",
+  "badge": "Fan Favorite",
+  "category": "jams",
+  "price": null,
+  "image": null,
+  "imageAlt": "",
+  "ingredients": "To be added",
+  "allergens": "To be added"
+},
+  {
+  "id": "sugar-plum-preserves",
+  "name": "Sugar Plum Preserves",
+  "description": "Sweet, fruity plum preserves with a festive touch.",
+  "category": "jams",
+  "price": null,
+  "image": null,
+  "imageAlt": "",
+  "ingredients": "To be added",
+  "allergens": "To be added"
+},
   sfPlaceholder("baked", 1, true), sfPlaceholder("baked", 2, true), sfPlaceholder("baked", 3, true)
 
   /* Example of a real item (copy, edit, and remove `placeholder`):

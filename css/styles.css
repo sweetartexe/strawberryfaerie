@@ -347,3 +347,8 @@ a.cart-button { text-decoration: none; }
 
 /* Center the seal in the remaining space beside the title. */
 .product-heading .favorite-seal { margin-left:auto; margin-right:auto; }
+
+/* Keep product information aligned across featured and regular cards. */
+.product-heading { min-height: 54px; }
+.product-desc { min-height: 3em; }
+@media (min-width: 560px) and (max-width: 760px) { .product-heading { min-height: 72px; } .product-desc { min-height: 4.5em; } }

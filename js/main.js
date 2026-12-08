@@ -186,7 +186,9 @@
         card.appendChild(media);
 
         var body = el("div", "product-body");
-        body.appendChild(el("h3", "product-name", p.name));
+        var heading = el("div", "product-heading");
+        heading.appendChild(el("h3", "product-name", p.name));
+        body.appendChild(heading);
         body.appendChild(el("p", "product-price", price(p.price)));
         if (p.description) body.appendChild(el("p", "product-desc", p.description));
         if (cat.cottageFood) {
@@ -201,7 +203,7 @@
           var seal = el("div", "favorite-seal");
           seal.appendChild(el("span", "favorite-seal-heart", "♥")).setAttribute("aria-hidden", "true");
           seal.appendChild(el("span", "favorite-seal-text", p.badge));
-          body.appendChild(seal);
+          heading.appendChild(seal);
         }
         card.appendChild(body);
         gridEl.appendChild(card);

@@ -84,7 +84,15 @@ window.SF_PRODUCTS = [
   "description": "Handmade seasonal fire starters made only with cotton, wax, and festive holiday add-ons. For starting wood fires only.",
   "image": null,
   "imageAlt": ""
-}, sfPlaceholder("seasonal", 2), sfPlaceholder("seasonal", 3),
+}, {
+  "id": "custom-cookie-cutters",
+  "category": "seasonal",
+  "name": "Custom Cookie Cutters",
+  "price": null,
+  "description": "Custom 3D-printed cookie cutters and stamps made to order. From holiday shapes and personalized designs to special occasions, bring your baking ideas to life.",
+  "image": null,
+  "imageAlt": ""
+}, sfPlaceholder("seasonal", 3),
   {
   "id": "apple-butter",
   "name": "Apple Butter",

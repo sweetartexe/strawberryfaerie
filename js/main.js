@@ -182,8 +182,7 @@
           media.innerHTML = '<svg aria-hidden="true" class="ph-berry"><use href="#berry"/></svg>';
           media.appendChild(el("span", "ph-text", "Photo coming soon"));
         }
-        if (p.badge) media.appendChild(el("span", "ribbon ribbon-favorite", "♥  " + p.badge));
-        else if (p.placeholder) media.appendChild(el("span", "ribbon", "Placeholder"));
+        if (p.placeholder) media.appendChild(el("span", "ribbon", "Placeholder"));
         card.appendChild(media);
 
         var body = el("div", "product-body");
@@ -197,6 +196,12 @@
           lab.appendChild(el("dt", "", "Allergens"));
           lab.appendChild(el("dd", "", p.allergens || "To be added"));
           body.appendChild(lab);
+        }
+        if (p.badge) {
+          var seal = el("div", "favorite-seal");
+          seal.appendChild(el("span", "favorite-seal-heart", "♥")).setAttribute("aria-hidden", "true");
+          seal.appendChild(el("span", "favorite-seal-text", p.badge));
+          body.appendChild(seal);
         }
         card.appendChild(body);
         gridEl.appendChild(card);

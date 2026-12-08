@@ -135,7 +135,61 @@ window.SF_PRODUCTS = [
   "ingredients": "To be added",
   "allergens": "To be added"
 },
-  sfPlaceholder("baked", 1, true), sfPlaceholder("baked", 2, true), sfPlaceholder("baked", 3, true)
+  {
+  "id": "tx-roadhouse-bread",
+  "category": "baked",
+  "name": "TX Roadhouse Bread",
+  "price": null,
+  "description": "Soft, fluffy, Texas Roadhouse-inspired bread.",
+  "image": null,
+  "imageAlt": "",
+  "ingredients": "To be added",
+  "allergens": "To be added"
+},
+  {
+  "id": "honey-butter",
+  "category": "baked",
+  "name": "Honey Butter",
+  "price": null,
+  "description": "A sweet honey butter spread to pair with fresh bread.",
+  "image": null,
+  "imageAlt": "",
+  "ingredients": "To be added",
+  "allergens": "To be added"
+},
+  {
+  "id": "gingerbread-cookies",
+  "category": "baked",
+  "name": "Ginger Bread Cookies",
+  "price": null,
+  "description": "Classic warmly spiced gingerbread cookies. Sold by the dozen.",
+  "image": null,
+  "imageAlt": "",
+  "ingredients": "To be added",
+  "allergens": "To be added"
+},
+  {
+  "id": "sugar-cookies",
+  "category": "baked",
+  "name": "Sugar Cookies",
+  "price": null,
+  "description": "Homemade sugar cookies. Sold by the dozen.",
+  "image": null,
+  "imageAlt": "",
+  "ingredients": "To be added",
+  "allergens": "To be added"
+},
+  {
+  "id": "cake-pops",
+  "category": "baked",
+  "name": "Cake Pops",
+  "price": null,
+  "description": "Bite-sized cake treats on a stick. Sold by the dozen.",
+  "image": null,
+  "imageAlt": "",
+  "ingredients": "To be added",
+  "allergens": "To be added"
+}
 
   /* Example of a real item (copy, edit, and remove `placeholder`):
   ,{

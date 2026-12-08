@@ -338,3 +338,9 @@ a.cart-button { text-decoration: none; }
 .favorite-seal { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 88px; height: 88px; box-sizing: border-box; margin: .9rem auto .2rem; border: 3px double #a63f59; outline: 1px dashed #c77b8e; outline-offset: 3px; border-radius: 50%; background: #fff1f3; color: #96364e; text-align: center; transform: rotate(-7deg); }
 .favorite-seal-heart { font-size: 1.25rem; line-height: 1; }
 .favorite-seal-text { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; line-height: 1.15; max-width: 65px; margin-top: .25rem; }
+
+.product-heading { display:flex; align-items:center; gap:.55rem; }
+.product-heading .product-name { margin:0; min-width:0; }
+.product-heading .favorite-seal { flex:0 0 54px; width:54px; height:54px; margin:0 3px 0 0; outline-offset:1px; border-width:2px; }
+.product-heading .favorite-seal-heart { font-size:.8rem; }
+.product-heading .favorite-seal-text { font-size:.48rem; letter-spacing:.025em; max-width:45px; margin-top:.1rem; }

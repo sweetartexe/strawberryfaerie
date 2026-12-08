@@ -91,7 +91,7 @@
       var li = el("li");
       var a = el("a", "category-link");
       a.href = "shop.html#" + c.id;
-      a.appendChild(el("span", "tab-icon", c.icon)).setAttribute("aria-hidden", "true");
+      a.appendChild((function () { var icon = el("span", "tab-icon", c.id === "jams" ? "" : c.icon); if (c.id === "jams") icon.innerHTML = '<svg aria-hidden="true" width="24" height="26" viewBox="0 0 20 22" style="display:inline-block;vertical-align:middle"><use href="#berry"/></svg>'; return icon; })()).setAttribute("aria-hidden", "true");
       a.appendChild(el("span", "cl-name", c.name));
       a.appendChild(el("span", "cl-blurb", c.blurb));
       a.appendChild(el("span", "tab-note " + (c.fulfillment === "local" ? "is-local" : "is-ship"), shortNote(c)));
@@ -121,7 +121,7 @@
       b.setAttribute("role", "tab");
       b.setAttribute("aria-controls", "shop-panel");
       b.dataset.cat = c.id;
-      b.appendChild(el("span", "tab-icon", c.icon)).setAttribute("aria-hidden", "true");
+      b.appendChild((function () { var icon = el("span", "tab-icon", c.id === "jams" ? "" : c.icon); if (c.id === "jams") icon.innerHTML = '<svg aria-hidden="true" width="24" height="26" viewBox="0 0 20 22" style="display:inline-block;vertical-align:middle"><use href="#berry"/></svg>'; return icon; })()).setAttribute("aria-hidden", "true");
       b.appendChild(el("span", "tab-name", c.name));
       b.appendChild(el("span", "tab-note " + (c.fulfillment === "local" ? "is-local" : "is-ship"), shortNote(c)));
       b.addEventListener("click", function () { select(c.id, false, true); });

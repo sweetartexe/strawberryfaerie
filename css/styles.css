@@ -344,3 +344,6 @@ a.cart-button { text-decoration: none; }
 .product-heading .favorite-seal { flex:0 0 54px; width:54px; height:54px; margin:0 3px 0 0; outline-offset:1px; border-width:2px; }
 .product-heading .favorite-seal-heart { font-size:.8rem; }
 .product-heading .favorite-seal-text { font-size:.48rem; letter-spacing:.025em; max-width:45px; margin-top:.1rem; }
+
+/* Center the seal in the remaining space beside the title. */
+.product-heading .favorite-seal { margin-left:auto; margin-right:auto; }

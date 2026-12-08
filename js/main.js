@@ -182,7 +182,8 @@
           media.innerHTML = '<svg aria-hidden="true" class="ph-berry"><use href="#berry"/></svg>';
           media.appendChild(el("span", "ph-text", "Photo coming soon"));
         }
-        if (p.placeholder) media.appendChild(el("span", "ribbon", "Placeholder"));
+        if (p.badge) media.appendChild(el("span", "ribbon", p.badge));
+        else if (p.placeholder) media.appendChild(el("span", "ribbon", "Placeholder"));
         card.appendChild(media);
 
         var body = el("div", "product-body");

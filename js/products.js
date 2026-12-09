@@ -99,8 +99,7 @@ window.SF_PRODUCTS = [
   "category": "seasonal",
   "name": "Christmas Scrunchies",
   "price": 10,
-  "priceLabel": "$10 for 5",
-  "description": "Handmade Christmas scrunchies that add a festive touch to your holiday outfits. Sold in packs of five.",
+  "description": "Handmade Christmas scrunchies that add a festive touch to your holiday outfits. Sold in packs of 5.",
   "image": "christms scrunchies.avif",
   "imageAlt": "Christmas scrunchies"
 },

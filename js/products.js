@@ -127,6 +127,7 @@ window.SF_PRODUCTS = [
 },
   {
   "id": "sugar-plum-preserves",
+  "stockNotice": "Limited Stock",
   "name": "Sugar Plum Preserves",
   "description": "Sweet, fruity plum preserves with a festive touch.",
   "category": "jams",

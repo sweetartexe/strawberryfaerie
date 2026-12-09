@@ -189,7 +189,10 @@
         var heading = el("div", "product-heading");
         heading.appendChild(el("h3", "product-name", p.name));
         body.appendChild(heading);
-        body.appendChild(el("p", "product-price", price(p.price)));
+        var priceRow = el("div", "product-price-row");
+        priceRow.appendChild(el("p", "product-price", price(p.price)));
+        if (p.stockNotice) priceRow.appendChild(el("span", "stock-notice", p.stockNotice));
+        body.appendChild(priceRow);
         if (p.description) body.appendChild(el("p", "product-desc", p.description));
         if (cat.cottageFood) {
           var lab = el("dl", "food-label");

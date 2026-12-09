@@ -80,8 +80,8 @@ window.SF_PRODUCTS = [
   "id": "fire-starters",
   "category": "seasonal",
   "name": "Fire Starters",
-  "price": null,
-  "description": "Handmade seasonal fire starters made only with cotton, wax, and festive holiday add-ons. For starting wood fires only.",
+  "price": 10,
+  "description": "Handmade seasonal fire starters made only with cotton, wax, and festive holiday add-ons. For starting wood fires only. Sold by the dozen.",
   "image": "fire starters.jpg",
   "imageAlt": "Seasonal fire starters"
 }, {

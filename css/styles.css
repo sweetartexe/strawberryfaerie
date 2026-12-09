@@ -380,3 +380,6 @@ a.cart-button { text-decoration: none; }
 .basket-quantity-dialog h3 { margin:0 0 .5rem; }
 .basket-quantity-controls { display:flex; justify-content:center; align-items:center; gap:1rem; margin:1rem 0; }
 .basket-quantity-dialog .btn { margin-top:.6rem; box-sizing:border-box; }
+
+/* Baked goods: consistent product-centered crops. */
+.product-media > img[src="TX Roadhouse Rolls.jpg"], .product-media > img[src="gingerbread-cookies.avif"], .product-media > img[src="sugar-cookies.webp"], .product-media > img[src="Cake Pops.jpg"] { object-fit:cover; object-position:50% 50%; }

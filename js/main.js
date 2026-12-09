@@ -361,7 +361,7 @@
     details.appendChild(customer);
     var field = el("fieldset"); field.style.cssText = "border:0;padding:0;margin:0;min-width:0";
     var legend = el("legend", "", "Preferred Pickup Method"); requiredStar(legend); field.appendChild(legend);
-    ["Pick up from Next Market", "Pick up from Port Neches"].forEach(function (option) {
+    ["Pick up from Next Market", "Pick up from Port Neches", "Pick up from Cedar Hill"].forEach(function (option) {
       var label = el("label"); label.style.cssText = "display:flex;align-items:center;gap:.5rem;margin:.5rem 0";
       var radio = el("input"); radio.type = "radio"; radio.name = "order-pickup"; radio.value = option;
       radio.required = true; radio.checked = orderPickup === option; radio.style.accentColor = "#a8505d";

@@ -34,7 +34,7 @@ window.SF_CATEGORIES = [
   },
   {
     id: "seasonal",
-    name: "Seasonal Goods",
+    name: "Seasonal Items",
     icon: "🍂",
     blurb: "Limited-run goodies that change with the seasons.",
     fulfillment: "ship",
@@ -143,10 +143,11 @@ window.SF_PRODUCTS = [
   "id": "tx-roadhouse-bread",
   "category": "baked",
   "name": "TX Roadhouse Bread",
+  "badge": "Fan Favorite",
   "price": null,
   "description": "Soft, fluffy, Texas Roadhouse-inspired bread.",
-  "image": null,
-  "imageAlt": "",
+  "image": "TX Roadhouse Rolls.jpg",
+  "imageAlt": "Texas Roadhouse-inspired bread rolls",
   "ingredients": "To be added",
   "allergens": "To be added"
 },
@@ -156,8 +157,8 @@ window.SF_PRODUCTS = [
   "name": "Ginger Bread Cookies",
   "price": null,
   "description": "Classic warmly spiced gingerbread cookies. Sold by the dozen.",
-  "image": null,
-  "imageAlt": "",
+  "image": "gingerbread-cookies.avif",
+  "imageAlt": "Gingerbread cookies",
   "ingredients": "To be added",
   "allergens": "To be added"
 },
@@ -167,8 +168,8 @@ window.SF_PRODUCTS = [
   "name": "Sugar Cookies",
   "price": null,
   "description": "Homemade sugar cookies. Sold by the dozen.",
-  "image": null,
-  "imageAlt": "",
+  "image": "sugar-cookies.webp",
+  "imageAlt": "Sugar cookies",
   "ingredients": "To be added",
   "allergens": "To be added"
 },
@@ -178,8 +179,8 @@ window.SF_PRODUCTS = [
   "name": "Cake Pops",
   "price": null,
   "description": "Bite-sized cake treats on a stick. Sold by the dozen.",
-  "image": null,
-  "imageAlt": "",
+  "image": "Cake Pops.jpg",
+  "imageAlt": "Cake pops",
   "ingredients": "To be added",
   "allergens": "To be added"
 }

@@ -374,3 +374,9 @@ a.cart-button { text-decoration: none; }
 .product-media > img[src="christms scrunchies.avif"] { object-position:53% 52%; transform:scale(1.12); transform-origin:53% 52%; }
 
 .custom-order-call { align-self:flex-start; margin-top:auto; }
+
+.basket-quantity-dialog { width:min(90vw,340px); box-sizing:border-box; border:1px solid var(--rose-light); border-radius:20px; padding:1.5rem; background:#fff; color:inherit; text-align:center; box-shadow:0 12px 40px #0003; }
+.basket-quantity-dialog::backdrop { background:rgba(45,24,30,.45); }
+.basket-quantity-dialog h3 { margin:0 0 .5rem; }
+.basket-quantity-controls { display:flex; justify-content:center; align-items:center; gap:1rem; margin:1rem 0; }
+.basket-quantity-dialog .btn { margin-top:.6rem; box-sizing:border-box; }

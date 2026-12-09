@@ -360,7 +360,8 @@ a.cart-button { text-decoration: none; }
 .product-media > img[src="easy-homemade-cranberry-sauce.jpg"] { object-position:50% 49%; }
 .product-media > img[src="Apple-Butter-7.jpg"] { object-position:50% 57%; }
 
-.product-price-row { display:flex; align-items:baseline; gap:.65rem; flex-wrap:wrap; }
+.product-price-row { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap; margin-bottom:.4rem; }
+.product-price-row .product-price { margin:0; }
 .stock-notice { color:#a63f59; font-size:.76rem; font-weight:700; letter-spacing:.025em; border:1px solid #e4a6b4; background:#fff1f3; border-radius:999px; padding:.12rem .5rem; line-height:1.2; }
 
 /* Align stock pill vertically with the price text. */

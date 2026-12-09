@@ -114,7 +114,7 @@
     title.id = "basket-dialog-title";
     dialog.appendChild(title);
     var dozen = /sold by the dozen/i.test(p.description || "");
-    dialog.appendChild(el("p", "", dozen ? "Select number of dozens" : "Select quantity"));
+    dialog.appendChild(el("p", "", dozen ? "Select number of dozens" : p.id === "christmas-scrunchies" ? "Select number of packs of five" : "Select quantity"));
     var count = 1;
     var controls = el("div", "qty basket-quantity-controls");
     var minus = el("button", "qty-btn", "−");

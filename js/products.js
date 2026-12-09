@@ -149,17 +149,6 @@ window.SF_PRODUCTS = [
   "allergens": "To be added"
 },
   {
-  "id": "honey-butter",
-  "category": "baked",
-  "name": "Honey Butter",
-  "price": null,
-  "description": "A sweet honey butter spread to pair with fresh bread.",
-  "image": null,
-  "imageAlt": "",
-  "ingredients": "To be added",
-  "allergens": "To be added"
-},
-  {
   "id": "gingerbread-cookies",
   "category": "baked",
   "name": "Ginger Bread Cookies",

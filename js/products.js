@@ -111,7 +111,7 @@ window.SF_PRODUCTS = [
   "price": 8,
   "image": "Apple-Butter-7.jpg",
   "imageAlt": "Jar of apple butter",
-  "ingredients": "To be added",
+  "ingredients": "Apples, Brown Sugar, Vanilla, Cinnamon, Nutmeg, Clove",
   "allergens": "To be added"
 },
   {
@@ -124,7 +124,7 @@ window.SF_PRODUCTS = [
   "price": 12,
   "image": "easy-homemade-cranberry-sauce.jpg",
   "imageAlt": "Illustrative bowl of cranberry sauce",
-  "ingredients": "To be added",
+  "ingredients": "Orange Juice, Sugar, Cranberries, Habanero, Cinnamon, Nutmeg, Clove",
   "allergens": "To be added"
 },
   {
@@ -136,7 +136,7 @@ window.SF_PRODUCTS = [
   "price": 10,
   "image": "images.jpg",
   "imageAlt": "Illustrative plate of sugar plums",
-  "ingredients": "To be added",
+  "ingredients": "Sugar, Plums",
   "allergens": "To be added"
 },
   {

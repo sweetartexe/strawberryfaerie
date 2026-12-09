@@ -271,6 +271,7 @@
   }
 
   /* ---------- Cart page ---------- */
+  var orderCustomerName = '', orderPickup = '';
   function renderCartPage() {
     var root = $("[data-cart-page]");
     if (!root) return;
@@ -340,15 +341,57 @@
       var unit = /sold by the dozen/i.test(p.description || "") ? " dozen" : p.id === "christmas-scrunchies" ? " pack(s) of 5" : " x";
       order.push(q + unit + " " + p.name + " — " + (typeof p.price === "number" ? price(p.price * q) : "Price to be confirmed"));
     });
-    order.push("", "Subtotal: " + (allPriced ? price(total) : price(total) + " + unpriced items (please confirm)"), "", "Name:", "Pickup, delivery or shipping (as available):");
-    var message = order.join("\n");
-    var co = el("a", "btn btn-primary btn-block", "Text Your Order");
-    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    co.href = "sms:+19459850757" + (ios ? "&" : "?") + "body=" + encodeURIComponent(message);
-    summary.appendChild(co);
-    var email = el("a", "btn btn-ghost btn-block", "Email Your Order");
-    email.href = "mailto:strawberryfaerieco@gmail.com?subject=" + encodeURIComponent("Strawberry Faerie Order") + "&body=" + encodeURIComponent(message);
-    summary.appendChild(email);
+    order.push("", "Subtotal: " + (allPriced ? price(total) : price(total) + " + unpriced items (please confirm)"));
+    var details = el("div", "order-details");
+    details.style.cssText = "display:grid;gap:.65rem;margin:1rem 0;text-align:left";
+    details.appendChild(el("h3", "", "Order Details"));
+    function requiredStar(label) {
+      var star = el("span", "", " *");
+      star.style.cssText = "color:#a8505d;font-weight:800;font-size:1.3em";
+      star.setAttribute("aria-hidden", "true");
+      label.appendChild(star);
+    }
+    var nameLabel = el("label", "", "Full Name");
+    nameLabel.htmlFor = "order-full-name"; requiredStar(nameLabel);
+    details.appendChild(nameLabel);
+    var customer = el("input"); customer.id = "order-full-name"; customer.type = "text";
+    customer.required = true; customer.autocomplete = "name"; customer.placeholder = "Enter your full name";
+    customer.value = orderCustomerName;
+    customer.style.cssText = "width:100%;box-sizing:border-box;padding:.7rem;border:1px solid #d7b9bd;border-radius:8px;font:inherit";
+    details.appendChild(customer);
+    var field = el("fieldset"); field.style.cssText = "border:0;padding:0;margin:0;min-width:0";
+    var legend = el("legend", "", "Preferred Pickup Method"); requiredStar(legend); field.appendChild(legend);
+    ["Pick up from Next Market", "Pick up from Port Neches"].forEach(function (option) {
+      var label = el("label"); label.style.cssText = "display:flex;align-items:center;gap:.5rem;margin:.5rem 0";
+      var radio = el("input"); radio.type = "radio"; radio.name = "order-pickup"; radio.value = option;
+      radio.required = true; radio.checked = orderPickup === option; radio.style.accentColor = "#a8505d";
+      radio.addEventListener("change", function () { orderPickup = option; updateOrderButtons(); });
+      label.appendChild(radio); label.appendChild(document.createTextNode(option)); field.appendChild(label);
+    });
+    details.appendChild(field);
+    var requiredNote = el("p", "", "* Required fields"); requiredNote.style.cssText = "color:#a8505d;font-size:.85rem;margin:0";
+    details.appendChild(requiredNote); summary.appendChild(details);
+    var co = el("button", "btn btn-primary btn-block", "Text Your Order"); co.type = "button";
+    var email = el("button", "btn btn-ghost btn-block", "Email Your Order"); email.type = "button";
+    function updateOrderButtons() {
+      orderCustomerName = customer.value;
+      var valid = !!orderCustomerName.trim() && !!orderPickup;
+      [co,email].forEach(function (b) { b.disabled = !valid; b.style.opacity = valid ? "" : ".5"; b.style.cursor = valid ? "" : "not-allowed"; });
+    }
+    function orderMessage() {
+      return order.concat(["", "Name: " + customer.value.trim(), "Pickup Method: " + orderPickup]).join("\n");
+    }
+    customer.addEventListener("input", updateOrderButtons);
+    co.addEventListener("click", function () {
+      if (!customer.value.trim() || !orderPickup) return;
+      var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      window.location.href = "sms:+19459850757" + (ios ? "&" : "?") + "body=" + encodeURIComponent(orderMessage());
+    });
+    email.addEventListener("click", function () {
+      if (!customer.value.trim() || !orderPickup) return;
+      window.location.href = "mailto:strawberryfaerieco@gmail.com?subject=" + encodeURIComponent("Strawberry Faerie Order") + "&body=" + encodeURIComponent(orderMessage());
+    });
+    summary.appendChild(co); summary.appendChild(email); updateOrderButtons();
     var hint = el("p", "cart-note", "Your messaging or email app will open with your order filled in. Please send it to request your order. Availability, fulfillment and final pricing will be confirmed before payment.");
     summary.appendChild(hint);
     var clear = el("button", "cart-remove", "Empty basket"); clear.type = "button";

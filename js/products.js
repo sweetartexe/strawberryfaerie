@@ -114,6 +114,7 @@ window.SF_PRODUCTS = [
 },
   {
   "id": "cranberry-pepper-jelly",
+  "stockNotice": "Limited Stock",
   "name": "Cranberry Pepper Jelly",
   "description": "A sweet and tangy cranberry jelly with a touch of pepper heat.",
   "badge": "Fan Favorite",

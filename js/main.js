@@ -68,9 +68,12 @@
     if (countEl) { countEl.textContent = n; countEl.classList.toggle("has-items", n > 0); }
     if (btn) btn.setAttribute("aria-label", "Cart, " + n + (n === 1 ? " item" : " items"));
   }
-  function addToCart(id) {
+  function addToCart(id, quantity) {
+    var product = findProduct(id);
+    if (!product || product.callToOrder) return;
+    var amount = Math.max(1, Math.floor(Number(quantity) || 1));
     var line = cart.find(function (i) { return i.id === id; });
-    if (line) line.qty += 1; else cart.push({ id: id, qty: 1 });
+    if (line) line.qty += amount; else cart.push({ id: id, qty: amount });
     saveCart();
     toast("Added to your basket! Online checkout is coming soon.");
   }
@@ -102,6 +105,42 @@
   function shortNote(c) {
     if (c.fulfillment === "local") return "Texas pickup only";
     return c.fulfillmentNote === "Ships anywhere" ? "Ships anywhere" : "Details soon";
+  }
+
+  function chooseQuantity(p, trigger) {
+    var dialog = el("dialog", "basket-quantity-dialog");
+    dialog.setAttribute("aria-labelledby", "basket-dialog-title");
+    var title = el("h3", "", p.name);
+    title.id = "basket-dialog-title";
+    dialog.appendChild(title);
+    var dozen = /sold by the dozen/i.test(p.description || "");
+    dialog.appendChild(el("p", "", dozen ? "Select number of dozens" : "Select quantity"));
+    var count = 1;
+    var controls = el("div", "qty basket-quantity-controls");
+    var minus = el("button", "qty-btn", "−");
+    var value = el("span", "qty-val", "1");
+    value.setAttribute("aria-live", "polite");
+    var plus = el("button", "qty-btn", "+");
+    minus.type = plus.type = "button";
+    minus.setAttribute("aria-label", "Decrease quantity");
+    plus.setAttribute("aria-label", "Increase quantity");
+    function refresh() { value.textContent = String(count); minus.disabled = count <= 1; }
+    minus.addEventListener("click", function () { if (count > 1) count--; refresh(); });
+    plus.addEventListener("click", function () { count++; refresh(); });
+    controls.append(minus, value, plus);
+    dialog.appendChild(controls);
+    refresh();
+    var confirm = el("button", "btn btn-primary btn-small btn-block", "Add to Basket");
+    confirm.type = "button";
+    confirm.addEventListener("click", function () { addToCart(p.id, count); dialog.close(); });
+    dialog.appendChild(confirm);
+    var cancel = el("button", "btn btn-ghost btn-small btn-block", "Cancel");
+    cancel.type = "button";
+    cancel.addEventListener("click", function () { dialog.close(); });
+    dialog.appendChild(cancel);
+    dialog.addEventListener("close", function () { dialog.remove(); trigger.focus(); });
+    document.body.appendChild(dialog);
+    dialog.showModal();
   }
 
   /* ---------- Shop page ---------- */
@@ -212,6 +251,11 @@
           var call = el("a", "btn btn-primary btn-small custom-order-call", "Call to Order");
           call.href = "tel:+19459850757";
           body.appendChild(call);
+        } else {
+          var add = el("button", "btn btn-primary btn-small custom-order-call", "Add to Basket");
+          add.type = "button";
+          add.addEventListener("click", function () { chooseQuantity(p, add); });
+          body.appendChild(add);
         }
         card.appendChild(body);
         gridEl.appendChild(card);

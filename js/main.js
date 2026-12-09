@@ -334,11 +334,22 @@
     row.appendChild(el("strong", "", allPriced ? price(total) : "$—"));
     summary.appendChild(row);
     if (hasLocal) summary.appendChild(el("p", "cart-note", "📍 Jams, jellies, and baked goods are local pickup or hand delivery in Texas only."));
-    var co = el("button", "btn btn-primary btn-block", "Checkout coming soon");
-    co.type = "button"; co.disabled = true; co.setAttribute("aria-disabled", "true");
+    var order = ["Hi Strawberry Faerie! I'd like to place an order:", ""];
+    lines.forEach(function (x) {
+      var p = x.p, q = x.line.qty;
+      var unit = /sold by the dozen/i.test(p.description || "") ? " dozen" : p.id === "christmas-scrunchies" ? " pack(s) of 5" : " x";
+      order.push(q + unit + " " + p.name + " — " + (typeof p.price === "number" ? price(p.price * q) : "Price to be confirmed"));
+    });
+    order.push("", "Subtotal: " + (allPriced ? price(total) : price(total) + " + unpriced items (please confirm)"), "", "Name:", "Pickup, delivery or shipping (as available):");
+    var message = order.join("\n");
+    var co = el("a", "btn btn-primary btn-block", "Text Your Order");
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    co.href = "sms:+19459850757" + (ios ? "&" : "?") + "body=" + encodeURIComponent(message);
     summary.appendChild(co);
-    var hint = el("p", "cart-note");
-    hint.innerHTML = 'To order now, email <a href="mailto:strawberryfaerieco@gmail.com">strawberryfaerieco@gmail.com</a> or call <a href="tel:+19459850757">(945)&nbsp;985-0757</a>.';
+    var email = el("a", "btn btn-ghost btn-block", "Email Your Order");
+    email.href = "mailto:strawberryfaerieco@gmail.com?subject=" + encodeURIComponent("Strawberry Faerie Order") + "&body=" + encodeURIComponent(message);
+    summary.appendChild(email);
+    var hint = el("p", "cart-note", "Your messaging or email app will open with your order filled in. Please send it to request your order. Availability, fulfillment and final pricing will be confirmed before payment.");
     summary.appendChild(hint);
     var clear = el("button", "cart-remove", "Empty basket"); clear.type = "button";
     clear.addEventListener("click", function () { window.SFCart.clear(); });

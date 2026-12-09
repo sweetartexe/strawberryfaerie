@@ -86,6 +86,8 @@ window.SF_PRODUCTS = [
   "imageAlt": "Seasonal fire starters"
 }, {
   "id": "custom-cookie-cutters",
+  "priceLabel": "Price Varies by Order",
+  "callToOrder": true,
   "category": "seasonal",
   "name": "Custom Cookie Cutters",
   "price": null,

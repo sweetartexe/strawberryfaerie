@@ -112,7 +112,7 @@ window.SF_PRODUCTS = [
   "image": "Apple-Butter-7.jpg",
   "imageAlt": "Jar of apple butter",
   "ingredients": "Apples, Brown Sugar, Vanilla, Cinnamon, Nutmeg, Clove",
-  "allergens": "To be added"
+  "allergens": "No Major Allergens"
 },
   {
   "id": "cranberry-pepper-jelly",
@@ -125,7 +125,7 @@ window.SF_PRODUCTS = [
   "image": "easy-homemade-cranberry-sauce.jpg",
   "imageAlt": "Illustrative bowl of cranberry sauce",
   "ingredients": "Orange Juice, Sugar, Cranberries, Habanero, Cinnamon, Nutmeg, Clove",
-  "allergens": "To be added"
+  "allergens": "No Major Allergens"
 },
   {
   "id": "sugar-plum-preserves",
@@ -137,7 +137,7 @@ window.SF_PRODUCTS = [
   "image": "images.jpg",
   "imageAlt": "Illustrative plate of sugar plums",
   "ingredients": "Sugar, Plums",
-  "allergens": "To be added"
+  "allergens": "No Major Allergens"
 },
   {
   "id": "tx-roadhouse-bread",

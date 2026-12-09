@@ -107,8 +107,8 @@ window.SF_PRODUCTS = [
   "description": "Smooth, slow-cooked apple spread with cozy warming spices.",
   "category": "jams",
   "price": null,
-  "image": null,
-  "imageAlt": "",
+  "image": "Apple-Butter-7.jpg",
+  "imageAlt": "Jar of apple butter",
   "ingredients": "To be added",
   "allergens": "To be added"
 },
@@ -119,8 +119,8 @@ window.SF_PRODUCTS = [
   "badge": "Fan Favorite",
   "category": "jams",
   "price": null,
-  "image": null,
-  "imageAlt": "",
+  "image": "easy-homemade-cranberry-sauce.jpg",
+  "imageAlt": "Illustrative bowl of cranberry sauce",
   "ingredients": "To be added",
   "allergens": "To be added"
 },
@@ -130,8 +130,8 @@ window.SF_PRODUCTS = [
   "description": "Sweet, fruity plum preserves with a festive touch.",
   "category": "jams",
   "price": null,
-  "image": null,
-  "imageAlt": "",
+  "image": "images.jpg",
+  "imageAlt": "Illustrative plate of sugar plums",
   "ingredients": "To be added",
   "allergens": "To be added"
 },

@@ -190,7 +190,7 @@
         heading.appendChild(el("h3", "product-name", p.name));
         body.appendChild(heading);
         var priceRow = el("div", "product-price-row");
-        priceRow.appendChild(el("p", "product-price", price(p.price)));
+        priceRow.appendChild(el("p", "product-price", p.priceLabel || price(p.price)));
         if (p.stockNotice) priceRow.appendChild(el("span", "stock-notice", p.stockNotice));
         body.appendChild(priceRow);
         if (p.description) body.appendChild(el("p", "product-desc", p.description));
@@ -207,6 +207,11 @@
           seal.appendChild(el("span", "favorite-seal-heart", "♥")).setAttribute("aria-hidden", "true");
           seal.appendChild(el("span", "favorite-seal-text", p.badge));
           heading.appendChild(seal);
+        }
+        if (p.callToOrder) {
+          var call = el("a", "btn btn-primary btn-small custom-order-call", "Call to Order");
+          call.href = "tel:+19459850757";
+          body.appendChild(call);
         }
         card.appendChild(body);
         gridEl.appendChild(card);

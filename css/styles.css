@@ -369,6 +369,6 @@ a.cart-button { text-decoration: none; }
 .product-price-row .product-price { margin:0; }
 
 /* Seasonal photo focal points */
-.product-media > img[src="fire starters.jpg"] { object-position:50% 75%; transform:scale(1.10); transform-origin:50% 75%; }
+.product-media > img[src="fire starters.jpg"] { object-position:50% 71%; transform:scale(1.10); transform-origin:50% 71%; }
 .product-media > img[src="custom cookie cutters.jpg"] { object-position:50% 10%; }
 .product-media > img[src="christms scrunchies.avif"] { object-position:53% 52%; transform:scale(1.12); transform-origin:53% 52%; }
